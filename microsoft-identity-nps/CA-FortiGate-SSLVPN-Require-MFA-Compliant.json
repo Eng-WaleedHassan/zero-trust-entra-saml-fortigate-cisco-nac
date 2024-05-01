@@ -1,0 +1,36 @@
+{
+  "displayName": "CA-VPN-FortiGate-SSLVPN-Require-MFA-And-CompliantDevice",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "users": {
+      "includeGroups": [
+        "REPLACE_WITH_VPN_USERS_GROUP_ID"
+      ],
+      "excludeGroups": [
+        "REPLACE_WITH_BREAKGLASS_GROUP_ID"
+      ]
+    },
+    "applications": {
+      "includeApplications": [
+        "REPLACE_WITH_FORTIGATE_ENTERPRISE_APP_ID"
+      ]
+    },
+    "clientAppTypes": [
+      "all"
+    ]
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [
+      "mfa",
+      "compliantDevice"
+    ]
+  },
+  "sessionControls": {
+    "signInFrequency": {
+      "value": 8,
+      "type": "hours",
+      "isEnabled": true
+    }
+  }
+}
